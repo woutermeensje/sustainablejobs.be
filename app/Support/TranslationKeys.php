@@ -11,13 +11,13 @@ use Illuminate\Support\Facades\File;
  */
 class TranslationKeys
 {
-    /** Alles waar __()-teksten in staan. */
+    /** Alles waar vertaalbare teksten in staan. */
     public const PATHS = ['resources/views', 'app'];
 
     /** @return list<string> */
     public static function all(): array
     {
-        return collect(self::fromCode())->merge(self::fromLists())->unique()->sort()->values()->all();
+        return collect(self::fromCode())->merge(self::fromLists())->reject(fn (string $key) => $key === '…')->reject(fn (string $key) => $key === '…')->reject(fn (string $key) => $key === '…')->reject(fn (string $key) => $key === '…')->unique()->sort()->values()->all();
     }
 
     /** @return list<string> sleutels zonder vertaling in lang/{taal}.json */

@@ -24,18 +24,18 @@
 
             const panel = document.createElement('div');
             panel.className = 'portal-ms__panel';
-            panel.innerHTML = '<input type="text" class="portal-ms__search" placeholder="Search or add new..."><div class="portal-ms__options"></div>';
+            panel.innerHTML = '<input type="text" class="portal-ms__search" ><div class="portal-ms__options"></div>';
             wrapper.appendChild(panel);
 
             const valueNode = control.querySelector('.portal-ms__value');
             const searchInput = panel.querySelector('.portal-ms__search');
             const optionsNode = panel.querySelector('.portal-ms__options');
-            const placeholder = select.dataset.placeholder || 'Select options...';
+            const placeholder = select.dataset.placeholder || '';
             const allowCustom = select.dataset.allowCustom === '1';
-            searchInput.placeholder = select.dataset.searchPlaceholder || (allowCustom ? 'Search or add new...' : 'Search...');
+            searchInput.placeholder = select.dataset.searchPlaceholder || @json(__('Search...'));
             // Korte keuzelijsten (bijv. salarisperiode) hebben geen zoekveld nodig.
             if (select.dataset.noSearch === '1') searchInput.hidden = true;
-            const emptyLabel = select.dataset.emptyLabel || 'No results';
+            const emptyLabel = select.dataset.emptyLabel || @json(__('No results'));
             // Zonder 'multiple' werkt het veld als enkele keuze: kiezen vervangt de waarde en sluit het paneel.
             const isSingle = !select.multiple;
             if (isSingle) wrapper.classList.add('portal-ms--single');
@@ -66,7 +66,7 @@
                 const exists = options().some((o) => normalize(o.value) === q);
                 if (allowCustom && q.length > 1 && !exists) {
                     optionsNode.insertAdjacentHTML('beforeend',
-                        `<button type="button" class="portal-ms__create" data-create="${escapeHtml(searchInput.value.trim())}">+ Add: "${escapeHtml(searchInput.value.trim())}"</button>`);
+                        `<button type="button" class="portal-ms__create" data-create="${escapeHtml(searchInput.value.trim())}">+ {{ __('Add') }}: "${escapeHtml(searchInput.value.trim())}"</button>`);
                 }
             }
 

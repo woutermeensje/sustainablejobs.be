@@ -19,7 +19,7 @@
     }
 
     $seoRobots = $robots ?? 'index, follow, max-image-preview:large';
-    $seoImage = $ogImage ?? asset('logo/sustainablejobs-logo.png');
+    $seoImage = $ogImage ?? asset('images/sustainablejobs-og.png');
     $seoType = $ogType ?? 'website';
 @endphp
 <title>{{ $seoTitle }}</title>
@@ -64,7 +64,7 @@
                     '@id' => $homeUrl.'#organization',
                     'name' => $siteName,
                     'url' => $homeUrl,
-                    'logo' => asset('logo/sustainablejobs-logo.png'),
+                    'logo' => asset('logo/sustainablejobs-logo.svg'),
                     'email' => config('company.email'),
                 ],
                 [
