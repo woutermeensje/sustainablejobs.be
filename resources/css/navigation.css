@@ -1,0 +1,198 @@
+.site-header {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.site-nav {
+    margin: 0 auto;
+    display: flex;
+    width: 100%;
+    max-width: 72rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+}
+
+.brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-text);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.brand-logo {
+    height: 2rem;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-menu-link {
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 300;
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.nav-menu-link:hover {
+    color: var(--color-brand);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    border-radius: 5px;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-brand);
+    background: color-mix(in srgb, var(--color-brand) 12%, white);
+    border: 1px solid color-mix(in srgb, var(--color-brand) 22%, white);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-link:hover {
+    background: var(--color-brand);
+    color: #ffffff;
+    border-color: var(--color-brand);
+}
+
+.nav-button {
+    border: 0;
+    border-radius: 5px;
+    background: var(--color-brand);
+    color: #ffffff;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background: #254F6E;
+}
+
+.user-meta {
+    display: none;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+/* ==========================================================================
+   Header, nagebouwd naar de live site (onlinemarketingjobs.nl):
+   witte hoofdbalk met rechts uitgelijnd menu, iconen en CTA.
+   Achtergronden full-bleed; inhoud tot --rn-max met meeschalende zijmarge.
+   ========================================================================== */
+.rn-header {
+    --rn-max: 1600px;
+    --rn-gutter: clamp(1rem, 3.4vw, 3rem);
+    --rn-purple: var(--color-brand);
+    --rn-purple-hover: #254F6E;
+    --rn-text: #333333;
+    font-family: var(--font-ui);
+    background: #fff;
+    border-bottom: 1px solid #e3e3e3;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+.rn-header__inner { width: min(var(--rn-max), 100% - 2 * var(--rn-gutter)); margin: 0 auto; }
+
+
+.rn-mainbar { background: #fff; }
+.rn-header__inner { display: flex; align-items: center; gap: 16px; min-height: 65px; }
+.rn-header__brand-link { flex: 0 0 auto; margin-right: auto; }
+.rn-header__logo { display: block; width: 220px; height: auto; }
+
+.rn-nav__list { display: flex; align-items: center; gap: 25px; }
+.rn-nav__list a { color: var(--rn-text); font-size: 15px; font-weight: 500; transition: color .15s ease; }
+.rn-nav__list a:hover { color: var(--rn-purple); }
+
+.rn-header__cta { display: flex; align-items: center; gap: 10px; margin-left: 0; }
+.rn-header__cta::before { content: ''; width: 1px; height: 34px; margin-right: 8px; background: #e3e3e3; }
+.rn-header__login { margin-right: 8px; color: var(--rn-text); font-size: 15px; font-weight: 500; transition: color .15s ease; }
+.rn-header__login:hover { color: var(--rn-purple); }
+.rn-header__icon { display: inline-flex; align-items: center; justify-content: center; color: var(--rn-purple); font-size: 22px; line-height: 1; transition: color .15s ease, transform .15s ease; }
+.rn-header__icon:hover { color: var(--rn-purple-hover); transform: translateY(-1px); }
+
+.rn-btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px; border-radius: 5px; background: var(--rn-purple); color: #fff; font-size: 14.5px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; transition: background .15s ease; }
+.rn-btn:hover { background: var(--rn-purple-hover); color: #fff; }
+.rn-btn--outline { border: 1px solid var(--rn-purple); background: #fff; color: var(--rn-purple); }
+.rn-btn--outline:hover { background: color-mix(in srgb, var(--rn-purple) 8%, white); color: var(--rn-purple); }
+.rn-auth-btn, .rn-auth-btn:hover {
+    min-height: 0 !important; padding: 14px !important; line-height: 1.2;
+    background: linear-gradient(90deg, #254F6E, #2B6E8F, #2C8FAF, #409FA0, #57AE94, #9BCB86, #57AE94, #409FA0, #2C8FAF, #2B6E8F, #254F6E);
+    background-size: 300% 100%;
+    animation: rn-btn-wave 8s ease-in-out infinite alternate;
+    transition: filter .15s ease;
+}
+.rn-auth-btn:hover { filter: brightness(.9); }
+@keyframes rn-btn-wave { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .rn-auth-btn { animation: none; } }
+
+.rn-header__hamburger { display: none; padding: .4rem; border: 0; background: transparent; cursor: pointer; }
+.rn-header__hamburger span { display: block; width: 24px; height: 2px; margin: 5px; background: var(--rn-text); }
+
+.rn-mobile-nav { display: none; }
+.rn-mobile-nav.is-open { display: block; position: fixed; inset: 0; z-index: 60; background: rgba(48, 42, 60, .45); }
+.rn-mobile-nav__panel { width: min(330px, 86vw); height: 100%; padding: 1.5rem; background: #fff; border-right: 1px solid #e3e3e3; font-family: var(--font-ui); }
+.rn-mobile-nav__close { float: right; border: 0; background: transparent; font-size: 2rem; line-height: 1; color: var(--rn-text, #333); cursor: pointer; }
+.rn-mobile-nav__panel > a { display: inline-block; text-decoration: none; }
+.rn-mobile-nav__logo { display: block; width: 160px; margin: .5rem 0 3rem; }
+.rn-mobile-nav__list { display: grid; gap: 1.25rem; clear: both; }
+.rn-mobile-nav__list a:not(.rn-btn) { color: #333; font-size: 16px; font-weight: 500; }
+.rn-mobile-nav__list .rn-btn { justify-self: start; }
+
+@media (max-width: 1080px) {
+    .rn-nav__list { gap: 18px; }
+    .rn-header__cta { gap: 8px; margin-left: 8px; }
+    .rn-header__cta::before { margin-right: 4px; }
+}
+@media (max-width: 900px) {
+    .rn-nav__list, .rn-header__cta { display: none; }
+    .rn-header__hamburger { display: block; }
+}
+@media (max-width: 560px) {
+    .rn-header__logo { width: 175px; }
+}
+
+@media (min-width: 768px) {
+    .user-meta {
+        display: inline;
+    }
+}
+
+/* Taalwisselaar (partials/language-switcher) */
+.lang-switcher { position: relative; }
+.lang-switcher__btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 6px; color: var(--rn-text); font-size: 14.5px; font-weight: 500; list-style: none; cursor: pointer; user-select: none; }
+.lang-switcher__btn::-webkit-details-marker { display: none; }
+.lang-switcher__caret { font-size: 12px; transition: transform .15s ease; }
+.lang-switcher[open] .lang-switcher__caret { transform: rotate(180deg); }
+.lang-switcher__btn:hover { color: var(--rn-purple); }
+.lang-switcher__dropdown { position: absolute; top: calc(100% + 6px); right: 0; z-index: 70; display: grid; min-width: 150px; padding: 6px; border: 1px solid #e3e3e3; border-radius: 5px; background: #fff; }
+.lang-switcher__option { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 5px; color: var(--rn-text); font-size: 14.5px; white-space: nowrap; }
+a.lang-switcher__option:hover { background: color-mix(in srgb, var(--rn-purple) 8%, white); color: var(--rn-purple); }
+.lang-switcher__option.is-active { color: var(--rn-purple); font-weight: 600; }
+
+.lang-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.lang-list__option { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #e3e3e3; border-radius: 5px; color: #333; font-size: 14px; font-weight: 500; }
+.lang-list__option.is-active { border-color: var(--rn-purple, #2B6E8F); background: var(--rn-purple, #2B6E8F); color: #fff; }
+
+@media (max-width: 900px) {
+    .rn-header__inner > .lang-switcher { display: none; }
+}

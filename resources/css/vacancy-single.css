@@ -1,0 +1,429 @@
+/* ==========================================================================
+   VACATUREPAGINA (/en/job/{slug})
+   Overgenomen van de vacaturepagina van Sustainablejobs.nl (inlog-omgeving,
+   resources/css/vacature-single.css), met de kleuren van deze site.
+   ========================================================================== */
+
+/* De profielbalk staat buiten de pagina-sectie, dus die krijgt dezelfde kleuren. */
+.vacancy-single-page,
+.vacancy-profile-bar {
+    --vs-border: #DEDEDE;
+    --vs-text: #333333;
+    --vs-strong: #111827;
+    --vs-muted: #6b7280;
+    --vs-primary: var(--color-primary);
+    --vs-primary-hover: var(--color-primary-strong);
+    --vs-ink: var(--brand-midnight-blue, #254F6E);
+    --vs-green: var(--color-cta);
+    --vs-green-hover: var(--color-cta-hover);
+    --vs-soft: #F3F7E4;
+    --vs-soft-border: #DDE8C5;
+}
+
+.vacancy-single-page {
+    padding: 0 0 96px;
+    color: var(--vs-text);
+}
+
+.vacancy-single {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 0;
+    box-sizing: border-box;
+}
+
+.vacancy-single__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.vacancy-single__main {
+    min-width: 0;
+}
+
+/* ---------- Hoofdblok ---------- */
+
+.vacancy-single__card,
+.vacancy-question,
+.vacancy-sidebar-block {
+    border: 1px solid var(--vs-border);
+    border-radius: 5px;
+    background: #fff;
+}
+
+.vacancy-single__card {
+    padding: 24px;
+}
+
+.vacancy-single__title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--vs-border);
+}
+
+.vacancy-single__title-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.vacancy-single__title {
+    margin: 0;
+    padding-top: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--vs-text);
+}
+
+.vacancy-single__posted {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #777777;
+}
+
+.vacancy-single__title-row .vacancy-detail__favorite {
+    position: static;
+    flex-shrink: 0;
+}
+
+.vacancy-single__description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--vs-text);
+}
+
+.vacancy-single__apply a,
+.vacancy-single__direct-apply {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--vs-primary);
+    border-radius: 5px;
+    background: var(--vs-primary);
+    color: #fff;
+    text-decoration: none;
+}
+
+.vacancy-single__apply a {
+    margin-top: 20px;
+    padding: 12px;
+}
+
+.vacancy-single__direct-apply {
+    margin-top: 14px;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.vacancy-single__apply a:hover,
+.vacancy-single__direct-apply:hover {
+    background: #fff;
+    color: var(--vs-primary);
+}
+
+/* ---------- Solliciteren ---------- */
+
+.vacancy-question {
+    scroll-margin-top: 100px;
+    margin-top: 20px;
+    padding: 28px;
+}
+
+.vacancy-question__title {
+    margin: 0 0 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--vs-border);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--vs-text);
+}
+
+/* Het sollicitatieformulier (vacancies/partials/apply-form) staat hier zonder eigen rand of achtergrond. */
+.vacancy-question .opdracht-respond-form {
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+}
+
+.vacancy-apply__external {
+    margin: 16px 0 0;
+}
+
+/* ---------- Zijbalk ---------- */
+
+.vacancy-single__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-self: start;
+}
+
+.vacancy-sidebar-block {
+    padding: 20px;
+}
+
+.vacancy-sidebar-block__title {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--vs-border);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--vs-strong);
+}
+
+.vacancy-company {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.vacancy-company__logo {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding: 5px;
+    border: 1px solid var(--vs-border);
+    border-radius: 50%;
+    background: #fff;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.vacancy-company__logo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+.vacancy-company__logo span {
+    font-weight: 600;
+    color: var(--vs-ink);
+}
+
+.vacancy-company__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.vacancy-company__name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--vs-ink);
+    overflow-wrap: anywhere;
+}
+
+.vacancy-company__count {
+    font-size: 13px;
+    color: var(--vs-muted);
+}
+
+.vacancy-company__website {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vs-primary);
+    text-decoration: none;
+}
+
+.vacancy-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.vacancy-details__row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.vacancy-details dt {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--vs-muted);
+}
+
+.vacancy-details dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vs-strong);
+}
+
+.vacancy-details__chip {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+    padding: 3px 10px;
+    border: 1px solid var(--vs-soft-border);
+    border-radius: 999px;
+    background: var(--vs-soft);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--vs-primary);
+    text-decoration: none;
+}
+
+a.vacancy-details__chip:hover {
+    border-color: var(--vs-primary);
+}
+
+/* Job alert */
+.vacancy-job-alert__subtitle {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--vs-muted);
+}
+
+.vacancy-job-alert__submit {
+    display: block;
+    width: 100%;
+    padding: 9px 20px;
+    border: 2px solid var(--vs-primary);
+    border-radius: 4px;
+    background: var(--vs-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color .15s ease;
+}
+
+.vacancy-job-alert__submit:hover {
+    border-color: var(--vs-primary-hover);
+    background: var(--vs-primary-hover);
+    color: #fff;
+}
+
+/* Vergelijkbare vacatures onder de pagina */
+.vacancy-single__related {
+    display: grid;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+/* ---------- Vaste profielbalk onderaan ---------- */
+
+.vacancy-profile-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px max(24px, calc((100% - 1100px) / 2 + 24px));
+    background: var(--vs-primary);
+    color: #fff;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, .12);
+}
+
+.vacancy-profile-bar.is-hidden {
+    display: none;
+}
+
+.vacancy-profile-bar__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.vacancy-profile-bar__desc {
+    margin: 0;
+    font-size: 14px;
+    color: #fff;
+}
+
+.vacancy-profile-bar__btn {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    border: 1px solid var(--vs-green);
+    border-radius: 5px;
+    background: var(--vs-green);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--vs-ink);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.vacancy-profile-bar__btn:hover {
+    border-color: var(--vs-green-hover);
+    background: var(--vs-green-hover);
+}
+
+.vacancy-profile-bar__close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .vacancy-single__layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    /* Kolommen vallen weg, zodat de blokken van beide kolommen los te ordenen zijn:
+       eerst de details, dan de vacature, daarna de rest. */
+    .vacancy-single__main,
+    .vacancy-single__sidebar {
+        display: contents;
+    }
+
+    .vacancy-sidebar-block--details { order: 1; }
+    .vacancy-single__card           { order: 2; }
+    .vacancy-question               { order: 3; margin-top: 0; }
+    .vacancy-sidebar-block--company { order: 4; }
+    .vacancy-sidebar-block--alert   { order: 5; }
+}
+
+@media (max-width: 768px) {
+    .vacancy-single {
+        padding: 16px 12px 0;
+    }
+
+    .vacancy-question {
+        padding: 20px;
+    }
+
+    /* Op mobiel alleen de knop: die vult de balk naast het sluitkruisje. */
+    .vacancy-profile-bar__text {
+        display: none;
+    }
+
+    .vacancy-profile-bar__btn {
+        flex: 1;
+        text-align: center;
+    }
+}

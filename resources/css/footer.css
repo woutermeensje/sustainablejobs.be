@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Footer, gelijk aan Sustainablejobs.nl (inlog-omgeving/resources/css/footer.css).
+   Achtergrond in de primaire kleur; tekst in wit en wit-tinten.
+   ========================================================================== */
+.site-footer {
+    --footer-bg: var(--color-primary);
+    --footer-text: #ffffff;
+    --footer-muted: rgba(255, 255, 255, 0.78);
+    --footer-line: rgba(255, 255, 255, 0.16);
+
+    margin-top: 3.5rem;
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    font-family: var(--font-text);
+    font-size: 0.875rem;
+    font-weight: 300;
+}
+
+/* Alle tekst en links licht; alleen de koppen en merknaam zijn dikker. */
+.site-footer a,
+.site-footer p,
+.site-footer li,
+.site-footer address,
+.site-footer span {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 300;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem;
+    width: min(1100px, 100% - 2 * clamp(1rem, 3vw, 3rem));
+    margin: 0 auto;
+    padding: 3.75rem 0 3.25rem;
+}
+
+.footer-brand {
+    justify-self: start;
+    text-align: left;
+}
+
+.site-footer .footer-logo {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--footer-text);
+    text-decoration: none;
+}
+
+.footer-tagline {
+    max-width: 22rem;
+    margin: 0.75rem 0 0;
+    line-height: 1.6;
+    color: var(--footer-muted);
+}
+
+.site-footer .footer-heading {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--footer-text);
+}
+
+/* Volgende kop in dezelfde kolom (ongeveer 28px ruimte). */
+.site-footer .footer-heading--spaced,
+.site-footer .footer-tagline + .footer-heading,
+.site-footer .footer-list + .footer-heading {
+    margin-top: 1.75rem;
+}
+
+/* Links en contactgegevens 16px; de rest van de footer is 14px. */
+.site-footer .footer-list {
+    font-size: 1rem;
+}
+
+.footer-list {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-style: normal;
+    line-height: 1.35;
+    color: var(--footer-muted);
+}
+
+.site-footer .footer-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--footer-muted);
+}
+
+/* Categorieën als één doorlopend rijtje, zodat lange labels geen gaten maken. */
+.footer-list--columns {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.site-footer .footer-list--columns li {
+    align-items: flex-start;
+}
+
+.footer-list i {
+    font-size: 1rem;
+    color: var(--footer-muted);
+}
+
+/* Links precies gelijk aan de tekst eromheen: zelfde font, grootte, gewicht en kleur,
+   en nooit een onderstreping, ook niet bij hover. */
+.site-footer .footer-list a,
+.site-footer .footer-list a:hover,
+.site-footer .footer-list a:focus {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+}
+
+.site-footer a:focus-visible {
+    outline: 2px solid var(--footer-text);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Vierkant social-icoon (LinkedIn): 38x38px, dunne rand. */
+.site-footer .footer-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-top: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 5px;
+    color: var(--footer-text);
+    font-size: 20px;
+    text-decoration: none;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.site-footer .footer-social:hover,
+.site-footer .footer-social:focus-visible {
+    border-color: var(--footer-text);
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+}
+
+/* Smalle onderbalk met dunne lijn erboven en kleine tekst. */
+.footer-bottom {
+    border-top: 1px solid var(--footer-line);
+    background: color-mix(in srgb, var(--footer-bg) 88%, white);
+}
+
+.site-footer .footer-bottom p {
+    width: min(1100px, 100% - 2 * clamp(1rem, 3vw, 3rem));
+    margin: 0 auto;
+    padding: 1.25rem 0;
+    font-size: 0.8rem;
+    color: var(--footer-muted);
+}
+
+.site-footer .footer-bottom a,
+.site-footer .footer-bottom a:hover,
+.site-footer .footer-bottom a:focus {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        padding: 2.75rem 0 2.25rem;
+    }
+}

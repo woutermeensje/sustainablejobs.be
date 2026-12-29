@@ -1,0 +1,1295 @@
+/* ==========================================================================
+   VACATUREBANK (homepage, /vacatures, /vacatures/{specialisme})
+   Opgezet naar het opdrachtenoverzicht van het student-inhuren-platform
+   (filters.css + welcome.blade.php), in de huisstijl van OMJ.
+   ========================================================================== */
+
+.opdrachten-index-page {
+    --vb-primary: var(--color-brand);
+    --vb-primary-strong: #254F6E;
+    --vb-primary-soft: color-mix(in srgb, var(--color-brand) 9%, white);
+    --vb-primary-muted: color-mix(in srgb, var(--color-brand) 22%, white);
+    --vb-text: #333333;
+    --vb-muted: #676767;
+    --vb-border: #dedede;
+
+    padding: 0 0 72px;
+    color: var(--vb-text);
+}
+
+.opdrachten-page-shell {
+    width: min(1200px, 100% - 2 * clamp(1rem, 3vw, 3rem));
+    margin: 0 auto;
+}
+
+/* Compacte zoek-hero: hoogte volgt de inhoud, zodat de eerste vacatures direct in beeld komen. */
+.opdrachten-filter-wrap {
+    display: flex;
+    align-items: center;
+    padding: 56px 0 44px;
+    box-sizing: border-box;
+}
+
+/* Statusmelding (bijv. na reageren) in de full-width layout netjes uitlijnen. */
+main.w-full > .status-box {
+    width: min(1200px, 100% - 2 * clamp(1rem, 3vw, 3rem));
+    margin: 1.5rem auto 0;
+}
+
+/* ---------- Knoppen ---------- */
+
+/* ---------- Zoekbalk ---------- */
+
+.opdrachten-job-filters {
+    margin: 0 auto;
+    width: 100%;
+    padding: 0;
+    text-align: center;
+}
+
+.filter-header {
+    width: min(940px, 100%);
+    margin: 0 auto;
+    padding-bottom: 14px;
+}
+
+.filter-header__eyebrow {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--vb-muted);
+}
+
+.filter-header__eyebrow a {
+    color: var(--vb-primary);
+    font-weight: 600;
+}
+
+.filter-header .filter-header__title {
+    margin: 0 0 12px;
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--vb-primary);
+}
+
+.filter-header .filter-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--vb-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .55rem;
+    font-size: clamp(18px, calc(4vw - 12px), 40px);
+    line-height: 1.15;
+}
+
+.filter-title-arrow {
+    color: var(--vb-primary);
+    font-size: 1.15em;
+    line-height: .8;
+}
+
+.filter-title-term {
+    display: inline-block;
+    min-width: 12ch;
+    color: var(--vb-primary);
+    transition: opacity .18s ease, transform .18s ease;
+}
+
+.filter-title-term.is-changing {
+    opacity: 0;
+    transform: translateY(.25em);
+}
+
+.filter-row {
+    width: min(940px, 100%);
+    margin: 0 auto;
+}
+
+.search-basic {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) auto auto;
+    /* Geen overflow: hidden, anders valt de uitklaplijst van de straal weg; de knop krijgt zelf ronde hoeken. */
+    border: 1px solid var(--vb-border);
+    border-radius: 5px;
+    background: #fff;
+    transition: border-color .2s ease;
+}
+
+.search-basic:focus-within {
+    border-color: var(--vb-primary);
+}
+
+.search_keywords,
+.search_location {
+    position: relative;
+    min-width: 0;
+}
+
+.search_location {
+    border-left: 1px solid var(--vb-border);
+}
+
+.search_keywords::before,
+.search_location::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+}
+
+.search_keywords::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F5F80' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+}
+
+.search_location::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F5F80' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7z'/%3E%3Ccircle cx='12' cy='9' r='2.5'/%3E%3C/svg%3E");
+}
+
+.search-basic input[type="text"] {
+    width: 100%;
+    height: 46px;
+    padding: 0 10px 0 34px;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    color: var(--vb-text);
+    outline: none;
+}
+
+.search_radius {
+    position: relative;
+    border-left: 1px solid var(--vb-border);
+}
+
+.search_radius select,
+.radius-trigger {
+    height: 46px;
+    padding: 0 32px 0 12px;
+    border: 0;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B6E8F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 14px;
+    color: var(--vb-text);
+    font: inherit;
+    font-size: 14px;
+    white-space: nowrap;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.radius-trigger:focus-visible {
+    outline: 2px solid var(--vb-primary);
+    outline-offset: -2px;
+}
+
+/* Eigen uitklaplijst (zie enhanceRadiusSelect in welcome.blade.php). */
+.radius-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    min-width: 132px;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid var(--vb-border);
+    border-radius: 5px;
+    background: #fff;
+    list-style: none;
+    outline: none;
+}
+
+.radius-menu__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    color: var(--vb-text);
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.radius-menu__option.is-active {
+    background: var(--vb-primary-soft);
+}
+
+.radius-menu__option[aria-selected="true"] {
+    color: var(--vb-primary);
+    font-weight: 600;
+}
+
+.radius-menu__option[aria-selected="true"]::after {
+    content: '';
+    width: 14px;
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B6E8F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.opdrachten-search-submit {
+    border-radius: 0 5px 5px 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    /* Alleen het vergrootglas; de naam staat in aria-label. */
+    min-width: 56px;
+    height: 46px;
+    padding: 0 16px;
+    border: 0;
+    background: #aad897;
+    color: #254F6E;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .18s ease;
+}
+
+.opdrachten-search-submit:hover,
+.opdrachten-search-submit:focus-visible {
+    background: #97cb82;
+    outline: none;
+}
+
+.opdrachten-search-submit i {
+    font-size: 20px;
+    /* Phosphor kent geen gewicht 600 (alleen regular/bold); een dunne rand geeft de lijn dat zwaardere gewicht. */
+    -webkit-text-stroke: 1px currentColor;
+}
+
+.opdrachten-alert-hint {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--vb-muted);
+}
+
+.opdrachten-alert-hint a {
+    color: var(--vb-primary);
+    font-weight: 600;
+}
+
+.opdrachten-alert-hint a:hover {
+    color: var(--vb-primary-strong);
+}
+
+.opdrachten-filter__fallback {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 16px;
+}
+
+.opdrachten-section-divider {
+    height: 1px;
+    margin: 0 0 34px;
+    background: var(--vb-border);
+}
+
+/* ---------- Resultaten ---------- */
+
+.opdrachten-results-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.opdrachten-results-count {
+    margin: 0;
+    font-size: 14px;
+    color: var(--vb-muted);
+}
+
+.opdrachten-reset-link {
+    font-weight: 600;
+    color: var(--vb-primary);
+}
+
+.opdrachten-content-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.opdrachten-results-section {
+    grid-column: 2;
+}
+
+.opdrachten-results {
+    display: grid;
+    gap: 12px;
+}
+
+.opdrachten-index-page .card {
+    border: 1px solid var(--vb-border);
+    border-radius: 5px;
+    background: #fff;
+}
+
+/* Vacaturekaart naar Sustainablejobs.nl: logotegel die half over de linkerrand steekt,
+   organisatie in de metaregel, hart en datum rechts. */
+.opdrachten-index-page {
+    --vb-logo-size: 104px;
+}
+
+.opdracht-card {
+    position: relative;
+    margin-left: calc(var(--vb-logo-size) / 2);
+    transition: border-color .15s ease;
+}
+
+.opdracht-card:has(.opdracht-card__body:hover) {
+    border-color: var(--vb-primary-muted);
+}
+
+.opdracht-card__logo {
+    position: absolute;
+    top: calc(50% - var(--vb-logo-size) / 2);
+    left: calc(var(--vb-logo-size) / -2);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--vb-logo-size);
+    height: var(--vb-logo-size);
+    padding: 12px;
+    border: 1px solid var(--vb-border);
+    border-radius: 5px;
+    background: #fff;
+    pointer-events: none;
+}
+
+.opdracht-card__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.opdracht-card__logo-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--vb-primary-soft);
+    color: var(--vb-primary-strong);
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.opdracht-card__body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: calc(var(--vb-logo-size) + 44px);
+    padding: 22px 28px 22px calc(var(--vb-logo-size) / 2 + 28px);
+    border-radius: 5px;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.opdracht-card__body:hover {
+    background: var(--vb-primary-soft);
+}
+
+.opdracht-card__body:focus-visible {
+    outline: 2px solid var(--vb-primary);
+    outline-offset: -2px;
+}
+
+.opdracht-card__main {
+    flex: 1;
+    min-width: 0;
+    padding-right: 150px;
+}
+
+.opdracht-card__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--vb-text);
+}
+
+.opdracht-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 22px;
+    margin-top: 8px;
+}
+
+.opdracht-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--vb-text);
+}
+
+.opdracht-meta-item i {
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--vb-primary);
+}
+
+.opdracht-card__excerpt {
+    margin: 10px 0 0;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--vb-text);
+}
+
+.opdracht-card__date {
+    position: absolute;
+    top: 50%;
+    right: 28px;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--vb-muted);
+    white-space: nowrap;
+}
+
+.opdracht-card__favorite {
+    position: absolute;
+    top: 30px;
+    right: 22px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--vb-primary);
+    font-size: 28px;
+    cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+}
+
+.opdracht-card__favorite:hover {
+    background: var(--vb-primary-soft);
+    transform: scale(1.06);
+}
+
+.opdracht-card__favorite:focus-visible {
+    outline: 2px solid var(--vb-primary);
+    outline-offset: 2px;
+}
+
+.opdracht-panel__divider {
+    height: 1px;
+    margin: 0 24px;
+    background: var(--vb-border);
+}
+
+.opdracht-panel__inner {
+    display: grid;
+    gap: 20px;
+    padding: 24px 24px 28px;
+}
+
+.opdracht-panel__details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.opdracht-panel__detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid var(--vb-primary-muted);
+    border-radius: 999px;
+    background: var(--vb-primary-soft);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.opdracht-panel__detail i {
+    font-size: 14px;
+    color: var(--vb-primary);
+}
+
+.opdracht-panel__description {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.opdracht-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.opdracht-panel__cta-text {
+    width: 100%;
+    margin: 0;
+    font-size: 14px;
+    color: var(--vb-muted);
+}
+
+.opdracht-panel__external {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vb-primary);
+}
+
+.opdracht-responded {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid rgba(87, 174, 148, .35);
+    border-radius: 5px;
+    background: rgba(87, 174, 148, .1);
+    font-size: 14px;
+    font-weight: 600;
+    color: #2A7A5A;
+}
+
+.opdracht-respond-form {
+    margin: 0 -24px -28px;
+    padding: 20px 24px 24px;
+    border-top: 1px solid var(--vb-border);
+    background: #fff;
+}
+
+.respond-form__title {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.respond-form__field {
+    margin-bottom: 14px;
+}
+
+.respond-form__textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 12px 14px;
+    border: 1px solid var(--vb-border);
+    border-radius: 5px;
+    background: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    resize: vertical;
+    transition: border-color .2s ease;
+}
+
+.respond-form__textarea:focus {
+    border-color: var(--vb-primary);
+    outline: none;
+}
+
+.respond-form__error {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #b42318;
+}
+
+.respond-form__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.respond-form__hint {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--vb-muted);
+}
+
+.respond-form__hint--top {
+    margin: 0 0 14px;
+}
+
+.respond-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+}
+
+.respond-form__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.respond-form__optional {
+    font-weight: 400;
+    color: var(--vb-muted);
+}
+
+.respond-form__input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+}
+
+/* Rekensommetje: een antwoord van hooguit twee cijfers heeft geen veld over de volle breedte nodig. */
+.respond-form__input--short {
+    max-width: 120px;
+}
+
+.respond-form__upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 22px 16px;
+    border: 1.5px dashed var(--vb-primary-muted);
+    border-radius: 5px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease;
+}
+
+.respond-form__upload:hover,
+.respond-form__upload:focus-within,
+.respond-form__upload.is-dragover {
+    border-color: var(--vb-primary);
+    background: var(--vb-primary-soft);
+}
+
+.respond-form__upload.has-file {
+    border-style: solid;
+    border-color: var(--vb-primary);
+}
+
+.respond-form__upload > i {
+    font-size: 22px;
+    color: var(--vb-primary);
+}
+
+.respond-form__upload-hint {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--vb-muted);
+}
+
+/* Promo tussen de resultaten */
+.card.opdracht-card--promo {
+    border-color: transparent;
+    background: var(--vb-primary);
+}
+
+.opdracht-promo__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 112px;
+    padding: 20px 24px;
+}
+
+.opdracht-promo__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: #fff;
+}
+
+.opdracht-promo__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.opdracht-promo__actions .btn-primary {
+    background: #fff;
+    border-color: #fff;
+    color: var(--vb-primary-strong);
+}
+
+.opdracht-promo__actions .btn-primary:hover {
+    background: #e6f4f8;
+    border-color: #e6f4f8;
+}
+
+.opdracht-promo__login {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .92);
+    white-space: nowrap;
+}
+
+.opdracht-promo__login:hover {
+    color: #fff;
+}
+
+.opdracht-empty {
+    padding: 20px;
+}
+
+.opdracht-empty h2 {
+    margin: 0 0 8px;
+}
+
+.opdracht-empty p {
+    margin: 0;
+    color: var(--vb-muted);
+}
+
+.opdracht-pagination {
+    margin-top: 18px;
+}
+
+/* ---------- Zijbalkfilters ---------- */
+
+.opdrachten-sidebar {
+    position: sticky;
+    top: 24px;
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.sidebar-filter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-filter-group {
+    overflow: hidden;
+    border: 1px solid var(--vb-border);
+    border-radius: 5px;
+    background: #fff;
+}
+
+.sidebar-filter-group__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 16px;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vb-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.sidebar-filter-group__header i {
+    font-size: 14px;
+    color: var(--vb-muted);
+}
+
+.sidebar-filter-group__body {
+    display: none;
+    padding: 4px 0 10px;
+    border-top: 1px solid var(--vb-border);
+}
+
+.sidebar-filter-group.is-open .sidebar-filter-group__body {
+    display: block;
+}
+
+.sidebar-filter-option[hidden] {
+    display: none;
+}
+
+.sidebar-filter-more {
+    display: block;
+    margin: 4px 16px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vb-primary);
+    cursor: pointer;
+}
+
+.sidebar-filter-more:hover {
+    color: var(--vb-primary-strong, var(--color-primary-strong));
+}
+
+.sidebar-filter-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.sidebar-filter-option:hover {
+    background: #f9fafb;
+}
+
+.sidebar-filter-option input[type="checkbox"] {
+    flex-shrink: 0;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1.5px solid var(--color-border-strong, #cbd5e1);
+    border-radius: 50%;
+    background: #fff center / 10px 10px no-repeat;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+
+.sidebar-filter-option:hover input[type="checkbox"] {
+    border-color: var(--vb-primary);
+}
+
+.sidebar-filter-option input[type="checkbox"]:checked {
+    border-color: var(--vb-primary);
+    background-color: var(--vb-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2L8 3' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.sidebar-filter-option input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--vb-primary);
+    outline-offset: 2px;
+}
+
+.sidebar-filter-option:has(input:checked) .sidebar-filter-option__label {
+    font-weight: 600;
+}
+
+.sidebar-filter-option__label {
+    flex: 1;
+    font-weight: 300;
+}
+
+.sidebar-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 22px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--vb-primary-soft);
+    color: var(--vb-primary-strong);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.sidebar-filter-links a {
+    display: block;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--vb-text);
+}
+
+.sidebar-filter-links a:hover,
+.sidebar-filter-links a.is-active {
+    background: #f9fafb;
+    color: var(--vb-primary);
+}
+
+.sidebar-filter-links a.is-active {
+    font-weight: 600;
+}
+
+.sidebar-filter-reset {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 4px;
+    font-size: 13px;
+    color: var(--vb-muted);
+}
+
+.sidebar-filter-reset:hover {
+    color: #b42318;
+}
+
+/* ---------- Responsive ---------- */
+
+/* ---------- SEO-tekst onder de vacaturebank ---------- */
+
+/* Box, typografie en lijsten komen uit .text-block en .text-content (text.css). */
+
+@media (max-width: 980px) {
+    .opdrachten-results-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 860px) {
+    .opdrachten-content-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .opdrachten-sidebar {
+        position: static;
+        grid-row: auto;
+        grid-column: auto;
+        order: 2;
+    }
+
+    .opdrachten-results-section {
+        grid-column: auto;
+        order: 1;
+    }
+
+    .opdrachten-section-divider {
+        margin: 0 0 24px;
+    }
+
+    .opdracht-promo__inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .opdracht-promo__actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+    .opdrachten-filter-wrap {
+        padding: 32px 0 28px;
+    }
+
+    .search-basic {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .search_location,
+    .search_radius {
+        border-top: 1px solid var(--vb-border);
+        border-left: 0;
+    }
+
+    .search_radius select,
+    .radius-trigger {
+        width: 100%;
+        text-align: left;
+    }
+
+    .radius-menu {
+        left: 0;
+        right: 0;
+    }
+
+    .opdrachten-search-submit {
+        border-radius: 0 0 5px 5px;
+    }
+
+    .opdrachten-index-page {
+        --vb-logo-size: 56px;
+    }
+
+    .opdracht-card {
+        margin-left: 0;
+    }
+
+    .opdracht-card__logo {
+        top: 16px;
+        left: 16px;
+        padding: 6px;
+        box-shadow: none;
+    }
+
+    .opdracht-card__logo-initials {
+        font-size: 18px;
+    }
+
+    .opdracht-card__body {
+        align-items: flex-start;
+        min-height: 0;
+        padding: 16px 16px 16px calc(var(--vb-logo-size) + 30px);
+    }
+
+    .opdracht-card__main {
+        padding-right: 34px;
+    }
+
+    .opdracht-card__date {
+        position: static;
+        display: none;
+    }
+
+    .opdracht-card__favorite {
+        top: 10px;
+        right: 8px;
+        width: 34px;
+        height: 34px;
+        font-size: 22px;
+    }
+
+    .opdracht-card__title {
+        font-size: 17px;
+    }
+
+    .opdracht-card__meta {
+        gap: 2px 14px;
+    }
+
+    .opdracht-card__excerpt,
+    .opdracht-meta-item {
+        font-size: 13px;
+    }
+
+    .opdracht-meta-item i {
+        font-size: 16px;
+    }
+
+    .opdracht-panel__inner {
+        padding: 16px 16px 20px;
+    }
+
+    .opdracht-panel__divider {
+        margin: 0 16px;
+    }
+
+    .opdracht-respond-form {
+        margin: 0 -16px -20px;
+        padding: 16px 16px 20px;
+    }
+
+    .respond-form__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .opdracht-promo__inner {
+        min-height: auto;
+        padding: 14px 16px;
+    }
+
+    .opdracht-promo__title {
+        font-size: 16px;
+    }
+}
+
+/* ---------- Vacaturepagina (/vacature/{slug}) ---------- */
+
+.vacancy-detail-page {
+    padding-top: 32px;
+}
+
+.vacancy-detail__breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--vb-muted);
+}
+
+.vacancy-detail__breadcrumbs a {
+    color: var(--vb-primary);
+}
+
+.vacancy-detail__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 28px;
+    align-items: start;
+}
+
+.vacancy-detail {
+    display: grid;
+    gap: 22px;
+    padding: 28px;
+}
+
+.vacancy-detail__header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.vacancy-detail__logo {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 88px;
+    padding: 10px;
+    border: 1px solid var(--vb-border);
+    border-radius: 5px;
+    background: #fff;
+}
+
+.vacancy-detail__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.vacancy-detail__title {
+    margin: 0 0 8px;
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    color: var(--vb-text);
+}
+
+.vacancy-detail__apply {
+    display: grid;
+    gap: 14px;
+    padding-top: 22px;
+    border-top: 1px solid var(--vb-border);
+    scroll-margin-top: 24px;
+}
+
+.vacancy-detail__apply-title,
+.vacancy-detail__aside-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.vacancy-detail__apply .opdracht-panel__external {
+    margin-left: 0;
+}
+
+.vacancy-detail__form {
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+}
+
+.vacancy-detail__aside {
+    display: grid;
+    gap: 14px;
+}
+
+.vacancy-detail__related {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vacancy-detail__related a {
+    display: grid;
+    gap: 2px;
+    padding: 14px 16px;
+    border: 1px solid var(--vb-border);
+    border-radius: 5px;
+    background: #fff;
+    color: var(--vb-text);
+    transition: border-color .15s ease;
+}
+
+.vacancy-detail__related a:hover {
+    border-color: var(--vb-primary-muted);
+}
+
+.vacancy-detail__related span {
+    font-size: 13px;
+    color: var(--vb-muted);
+}
+
+.vacancy-detail__back {
+    margin-left: 0;
+}
+
+@media (max-width: 860px) {
+    .vacancy-detail__layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vacancy-detail {
+        padding: 20px 16px;
+    }
+
+    .vacancy-detail__logo {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+        padding: 6px;
+    }
+}
+
+/* ---------- Skills (kaart en vacaturepagina) ---------- */
+
+.vacancy-skills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.vacancy-skills__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vb-muted);
+}
+
+.vacancy-skills__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vacancy-skills__item {
+    padding: 3px 10px;
+    border: 1px solid var(--vb-border);
+    border-radius: 5px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--vb-text);
+}
+
+/* Hartje op de vacaturepagina: rechtsboven in de kop, niet absoluut zoals op de kaart. */
+.vacancy-detail__header {
+    position: relative;
+}
+
+.vacancy-detail__header > div:not(.vacancy-detail__logo) {
+    flex: 1;
+    min-width: 0;
+}
+
+.vacancy-detail__favorite {
+    position: static;
+    align-self: flex-start;
+    flex-shrink: 0;
+}

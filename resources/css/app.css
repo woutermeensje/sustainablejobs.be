@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import './navigation.css';
+@import './footer.css';
+@import './welcome.css';
+@import './vacancies.css';
+@import './vacancy-single.css';
+@import './favorites.css';
+@import './forms.css';
+@import './rich-text.css';
+@import './text.css';
+@import './vacature-plaatsen.css';
+@import './portal.css';
+@import './buttons.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+    /* Huisstijl SustainableJobs, overgenomen uit de inlog-omgeving (.backend-shell). */
+    --brand-fresh-leaf: #9BCB86;
+    --brand-ocean-mint: #57AE94;
+    --brand-teal-breeze: #409FA0;
+    --brand-aqua-deep: #2C8FAF;
+    --brand-ocean-blue: #2B6E8F;
+    --brand-midnight-blue: #254F6E;
+
+    --color-brand: var(--brand-ocean-blue);
+    --color-primary: var(--brand-ocean-blue);
+    --color-primary-strong: var(--brand-midnight-blue);
+    --color-primary-soft: rgba(43, 110, 143, 0.08);
+    --color-primary-tint: rgba(43, 110, 143, 0.14);
+    --color-primary-muted: rgba(43, 110, 143, 0.24);
+    --color-text: #333333;
+    --color-bg: #FBFAF8;
+    --color-secondary: var(--brand-ocean-mint);
+    --color-accent: var(--brand-teal-breeze);
+    --color-accent-strong: var(--brand-midnight-blue);
+    --color-accent-soft: rgba(64, 159, 160, 0.14);
+    --color-accent-muted: rgba(64, 159, 160, 0.30);
+    --color-success: #2A7A5A;
+    --color-danger: #B42318;
+    /* CTA-knoppen: opvallend groen voor specifieke acties (bijv. "Vacature plaatsen", "Solliciteer").
+       Gebruik donkere tekst: witte tekst op dit groen is te slecht leesbaar. */
+    --color-cta: #9BCB86;
+    --color-cta-hover: #86BD6E;
+    --color-cta-text: #254F6E;
+    --color-surface: #ffffff;
+    --color-border: #dedede;
+    --color-muted: #666666;
+    --color-text-muted: #666666;
+    --color-text-subtle: #999999;
+    /* Placeholders gelijk aan ingevulde tekst, zoals op Sustainablejobs.nl (zie sustainablejobs-nl-styling.md). */
+    --color-placeholder: #333333;
+    --color-border-strong: #c8c8c8;
+    --color-bg-white: #ffffff;
+    --color-card: #ffffff;
+
+    /* Eén font voor alles: Work Sans, net als Sustainablejobs.nl. */
+    --font-ui: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-text: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-subheading: var(--font-heading);
+
+    /* Vorm: overal 5px hoeken en een dunne grijze rand, nooit schaduwen. */
+    --radius-default: 5px;
+    --radius-sm: 5px;
+    --radius-md: 5px;
+    --radius-lg: 5px;
+    --border-default: 1px solid var(--color-border);
+
+    /* Formuliervelden: geen focusring, alleen de rand verkleurt. */
+    --field-bg: #ffffff;
+    --field-border: #dedede;
+    --field-border-hover: #c8c8c8;
+    --field-focus: var(--color-primary);
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+h4,
+h5,
+h6 {
+    font-size: 16px;
+}
+
+/* Links: primaire kleur, nooit onderstreept (ook niet bij hover). */
+a,
+a:hover,
+a:focus {
+    text-decoration: none;
+}
+
+strong,
+b {
+    font-weight: 600;
+}
+
+.subheading-font {
+    font-family: var(--font-heading);
+}
+
+.text-main {
+    color: var(--color-text);
+}
+
+.text-muted {
+    color: var(--color-muted);
+}
+
+.status-box {
+    margin-bottom: 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 45%, white);
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--color-accent) 15%, white);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: #2A7A5A;
+}
+
+.hero-panel {
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: var(--color-surface);
+}
+
+.section-card {
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: var(--color-surface);
+}
+
+.accent-badge {
+    display: inline-flex;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: color-mix(in srgb, var(--color-brand) 18%, white);
+    color: #254F6E;
+}
+
+.btn-main {
+    display: inline-block;
+    border-radius: 5px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.btn-main-primary {
+    background: var(--color-brand);
+    color: #ffffff;
+}
+
+.btn-main-primary:hover {
+    background: #254F6E;
+}
+
+/* Groene CTA-knop voor specifieke acties; combineer met een bestaande knopklasse (btn, btn-main, rn-btn). */
+.btn-cta,
+.portal-body .btn-cta {
+    border-color: var(--color-cta);
+    background: var(--color-cta);
+    color: var(--color-cta-text);
+}
+
+.btn-cta:hover,
+.portal-body .btn-cta:hover {
+    border-color: var(--color-cta-hover);
+    background: var(--color-cta-hover);
+    color: var(--color-cta-text);
+}
+
+.btn-main-secondary {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.btn-main-secondary:hover {
+    background: color-mix(in srgb, var(--color-brand) 6%, white);
+}
+
+.auth-card {
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: var(--color-surface);
+}
+
+.accent-link {
+    color: var(--color-brand);
+    font-weight: 600;
+}
+
+.accent-link:hover {
+    color: #254F6E;
+}
+
+/* 404-pagina (errors/404.blade.php). */
+.not-found { max-width: 760px; margin: 0 auto; padding: 2rem 0 3rem; text-align: center; }
+.not-found__code { margin: 0; color: var(--brand-teal-breeze); font-family: var(--font-heading); font-size: 4.5rem; font-weight: 600; line-height: 1; }
+.not-found h1 { margin: .5rem 0 .75rem; font-size: 24px; }
+.not-found__lead { margin: 0 auto 1.75rem; max-width: 560px; color: var(--color-muted); line-height: 1.6; }
+.not-found__search { display: flex; gap: .5rem; max-width: 560px; margin: 0 auto 2.5rem; }
+.not-found__search .btn-main { display: inline-flex; align-items: center; gap: .4rem; border: 0; cursor: pointer; white-space: nowrap; }
+.not-found__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; text-align: left; }
+.not-found__links > div { padding: 1.25rem 1.5rem; border: 1px solid var(--color-border); border-radius: 5px; background: var(--color-surface); }
+.not-found__links h2 { margin: 0 0 .75rem; font-size: 1rem; }
+.not-found__links ul { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.not-found__links a { color: var(--color-brand); font-weight: 600; text-decoration: none; }
+.not-found__links a:hover { color: var(--color-primary-strong); }
+
+@media (max-width: 640px) {
+    .not-found__search { flex-direction: column; }
+    .not-found__links { grid-template-columns: 1fr; }
+}
+
+/* Onzichtbaar veld tegen spambots (partials/spam-guard). */
+.registration-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.contact-list { margin: 0; }
+.contact-list dt { font-weight: 600; }
+.contact-list dd { margin: 0 0 1.25rem; }
+.contact-list dd:last-child { margin-bottom: 0; }
+.contact-list a { color: var(--color-brand); }

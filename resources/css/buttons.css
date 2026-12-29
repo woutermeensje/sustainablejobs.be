@@ -1,0 +1,163 @@
+/* ==========================================================================
+   KNOPPEN (globaal)
+   Gelijk aan Sustainablejobs.nl (inlog-omgeving/resources/css/buttons.css), in de kleuren van
+   Sustainablejobs.com. Gebruik .btn met .btn-primary, .btn-secondary, .btn-ghost, .btn-basic of .btn-soft.
+   ========================================================================== */
+
+/* Knopkleuren zoals in de inlog-omgeving: op de publieke site de primaire kleur, in de portalen
+   (zoals .backend-shell daar) middernachtblauw. */
+:root {
+    --btn-blue-green: var(--color-primary);
+    --btn-rose: var(--color-primary-soft);
+    --btn-green: color-mix(in srgb, var(--brand-ocean-mint) 16%, white);
+}
+
+.portal-body {
+    --btn-blue-green: var(--brand-midnight-blue);
+    --btn-rose: color-mix(in srgb, var(--brand-teal-breeze) 14%, white);
+}
+
+/* Knoppen krijgen dezelfde UI-typografie als koppen. */
+button,
+.btn {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.2;
+}
+
+/* Basisknop */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .15s ease, color .15s ease;
+}
+
+.btn,
+.btn:hover,
+.btn:focus,
+.btn:active,
+.btn:visited {
+    text-decoration: none;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Hoofdactie */
+.btn-primary {
+    background: var(--btn-blue-green);
+    border-color: var(--btn-blue-green);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: color-mix(in srgb, var(--btn-blue-green) 88%, #000000 12%);
+    border-color: color-mix(in srgb, var(--btn-blue-green) 88%, #000000 12%);
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: var(--btn-green);
+    border-color: var(--btn-blue-green);
+    color: var(--btn-blue-green);
+}
+
+.btn-secondary:hover {
+    background: color-mix(in srgb, var(--btn-green) 88%, #ffffff 12%);
+    border-color: var(--btn-blue-green);
+    color: var(--btn-blue-green);
+}
+
+/* Tweede actie naast primary ("Annuleren", "Bekijk") */
+.btn-ghost {
+    background: #ffffff;
+    border-color: var(--btn-blue-green);
+    color: var(--btn-blue-green);
+}
+
+.btn-ghost:hover {
+    background: color-mix(in srgb, var(--btn-blue-green) 10%, #ffffff 90%);
+    border-color: var(--btn-blue-green);
+    color: var(--btn-blue-green);
+}
+
+.btn-basic {
+    background: #ffffff;
+    border-color: var(--btn-blue-green);
+    color: var(--btn-blue-green);
+}
+
+.btn-basic:hover {
+    background: var(--btn-rose);
+    border-color: var(--btn-blue-green);
+    color: var(--btn-blue-green);
+}
+
+.btn-soft {
+    background: linear-gradient(135deg, var(--btn-rose), var(--btn-green));
+    border-color: var(--btn-blue-green);
+    color: var(--btn-blue-green);
+}
+
+.btn-soft:hover {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--btn-rose) 88%, #ffffff 12%),
+        color-mix(in srgb, var(--btn-green) 88%, #ffffff 12%)
+    );
+    border-color: var(--btn-blue-green);
+    color: var(--btn-blue-green);
+}
+
+/* Alleen op Sustainablejobs.com: verwijderen e.d. en een knop over de volle breedte. */
+.btn-danger-outline {
+    background: #ffffff;
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+.btn-danger-outline:hover {
+    background: color-mix(in srgb, var(--color-danger) 8%, #ffffff);
+    color: var(--color-danger);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn[disabled],
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: .6;
+    pointer-events: none;
+    transform: none;
+}
+
+/* Geen focusring bij klikken (zoals de inlog-omgeving); wel een outline voor toetsenbordgebruikers. */
+.btn:focus {
+    outline: none;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--btn-blue-green);
+    outline-offset: 2px;
+}

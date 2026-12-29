@@ -1,0 +1,192 @@
+/* ==========================================================================
+   TEXT: typografische schaal en opmaak voor lange teksten (SEO-blokken, CMS-pagina's).
+   Gebruik .text-content op de container; de variabelen zijn ook elders bruikbaar.
+   ========================================================================== */
+
+:root {
+    /* Lettergroottes: schaal van ongeveer 1,25 op basis van 16px. */
+    --fs-xs: 12px;
+    --fs-sm: 14px;
+    --fs-base: 16px;
+    --fs-lg: 18px;
+    --fs-xl: 20px;
+    --fs-2xl: clamp(22px, 2.4vw, 24px);
+    --fs-3xl: clamp(24px, 3vw, 30px);
+    --fs-4xl: clamp(28px, 4vw, 40px);
+
+    /* Gewichten: Work Sans voor alles; 600 is het vet van het platform. */
+    --fw-light: 300;
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 600;
+
+    /* Regelhoogtes: koppen strak, lopende tekst ruim. */
+    --lh-tight: 1.2;
+    --lh-snug: 1.35;
+    --lh-body: 1.7;
+}
+
+.text-content {
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: var(--fw-regular);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.text-content > :first-child {
+    margin-top: 0;
+}
+
+.text-content > :last-child {
+    margin-bottom: 0;
+}
+
+/* Witte contentbox rond een .text-content blok (homepage, vacature plaatsen). */
+.text-block {
+    width: min(1200px, 100%);
+    margin: 48px auto 0;
+    padding: clamp(24px, 4vw, 44px);
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: var(--color-surface);
+}
+
+/* ---------- Koppen ---------- */
+
+.text-content h1,
+.text-content h2,
+.text-content h3,
+.text-content h4 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-weight: var(--fw-bold);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+/* Maten gelijk aan Sustainablejobs.nl (.text-content in text.css). */
+.text-content h1 {
+    margin: 0 0 18px;
+    font-size: 24px;
+}
+
+.text-content h2 {
+    margin: 22px 0 12px;
+    font-size: 22px;
+}
+
+.text-content h3 {
+    margin: 20px 0 10px;
+    font-size: 19px;
+}
+
+.text-content h4 {
+    margin: 18px 0 8px;
+    font-size: 17px;
+}
+
+/* ---------- Lopende tekst ---------- */
+
+.text-content p {
+    margin: 0 0 14px;
+}
+
+.text-content .lead {
+    font-size: var(--fs-lg);
+    color: var(--color-muted);
+}
+
+.text-content strong,
+.text-content b {
+    font-weight: var(--fw-semibold);
+}
+
+.text-content small {
+    font-size: var(--fs-sm);
+}
+
+/* ---------- Links ---------- */
+
+.text-content a {
+    color: var(--color-brand);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.text-content a:hover {
+    color: var(--color-primary-strong);
+}
+
+.text-content a:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ---------- Lijsten ---------- */
+
+.text-content ul,
+.text-content ol {
+    margin: 0 0 16px;
+    padding-left: 22px;
+}
+
+.text-content ul {
+    list-style: disc;
+}
+
+.text-content ol {
+    list-style: decimal;
+}
+
+.text-content li {
+    margin: 7px 0 0;
+    line-height: 1.7;
+}
+
+.text-content li::marker {
+    color: var(--color-brand);
+}
+
+.text-content ol > li::marker {
+    font-weight: var(--fw-semibold);
+}
+
+/* ---------- Overig ---------- */
+
+.text-content blockquote {
+    margin: 18px 0;
+    padding: 10px 0 10px 16px;
+    border-left: 3px solid var(--color-brand);
+    color: var(--color-text);
+}
+
+.text-content hr {
+    margin: 22px 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.text-content table {
+    width: 100%;
+    margin: 16px 0;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.text-content th,
+.text-content td {
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.text-content th {
+    font-weight: 600;
+    background: var(--color-bg);
+}

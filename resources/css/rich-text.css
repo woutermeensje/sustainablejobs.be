@@ -1,0 +1,56 @@
+/* ==========================================================================
+   RICH TEXT: weergave van opgeslagen editor-HTML (vacatures, profielen).
+   ========================================================================== */
+
+.rich-text > :first-child {
+    margin-top: 0;
+}
+
+.rich-text > :last-child {
+    margin-bottom: 0;
+}
+
+.rich-text p {
+    margin: 0 0 12px;
+}
+
+.rich-text h2,
+.rich-text h3 {
+    margin: 18px 0 8px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.25;
+    color: inherit;
+}
+
+.rich-text h2 {
+    font-size: 1.2em;
+}
+
+.rich-text h3 {
+    font-size: 1.05em;
+}
+
+.rich-text ul,
+.rich-text ol {
+    margin: 10px 0 14px;
+    padding-left: 22px;
+}
+
+.rich-text ul {
+    list-style: disc;
+}
+
+.rich-text ol {
+    list-style: decimal;
+}
+
+.rich-text li {
+    margin: 4px 0;
+}
+
+.rich-text a {
+    color: var(--color-brand);
+    font-weight: 600;
+    text-decoration: none;
+}
